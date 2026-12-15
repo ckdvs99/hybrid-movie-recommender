@@ -38,9 +38,10 @@ Download `ml-latest-small` from GroupLens and point `base_path` in `load_data()`
 
 - The notebook was rebuilt from the PDF export of the notebook that was submitted, because the original `.ipynb` was not available. Code text and indentation were recovered from the PDF and every cell was checked to compile.
 - Two lines were damaged in the PDF and repaired: a `compute_ndcg` line that was cut off at the page edge, and one `plt.show()` whose period was lost.
-- `run_visualizations` calls `recall_at_k`, which is not defined anywhere in the submitted notebook, so the precision-and-recall step fails as written.
-- `evaluate_all` is called there with whole score dictionaries, not one user's ranked list, so the NDCG, diversity and coverage comparison also needs fixing before it gives meaningful numbers.
-- The code has not been re-run for this repository.
+- One cell was added after submission, under the heading "Post-submission fix", just before the final `run_visualizations` call. The submitted notebook called `recall_at_k` without defining it, and passed whole score dictionaries to `precision_at_k` and `evaluate_all`, which expect one user's ranked list. The added cell defines `recall_at_k` (taken from a later revision of the notebook) and makes the three functions average over users. All other cells are as submitted.
+- Precision, recall and NDCG count a recommendation as a hit when the user has rated that movie, as the notebook's own evaluation does. They measure agreement with past ratings, not held-out accuracy.
+- The added cell was tested on small synthetic data against the submitted evaluation functions.
+- The full notebook has not been re-run for this repository.
 
 ## Licence
 
